@@ -13,7 +13,6 @@ function makeProject(id: string, title: string) {
     description: `Description de ${title}.`,
     tags: ['React'],
     links: [{ label: 'Voir le code', href: 'https://example.com/code' }],
-    screenshotPlaceholder: "[Capture d'écran du projet]",
   };
 }
 

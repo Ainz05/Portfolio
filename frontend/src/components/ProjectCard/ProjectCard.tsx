@@ -12,13 +12,14 @@ export interface ProjectCardProps {
   readonly newTabLabel: string;
   /** Build URLs of the images in src/assets/images/, by file name. */
   readonly imageUrls: ImageUrls;
-  /** Puts the screenshot before the text on wide screens (alternating rows). */
-  readonly mirrored?: boolean;
 }
 
 type ProjectLinksProps = Pick<ProjectCardProps, 'project' | 'newTabLabel'>;
 
 function ProjectLinks({ project, newTabLabel }: ProjectLinksProps) {
+  if (project.links.length === 0) {
+    return null;
+  }
   return (
     <ul className={styles.list}>
       {project.links.map((link) => (
@@ -32,18 +33,35 @@ function ProjectLinks({ project, newTabLabel }: ProjectLinksProps) {
   );
 }
 
-export function ProjectCard({
-  project,
-  newTabLabel,
-  imageUrls,
-  mirrored = false,
-}: ProjectCardProps) {
+type ProjectScreenshotProps = Pick<ProjectCardProps, 'project' | 'imageUrls'>;
+
+// No screenshot, no block: an empty frame would only advertise what is missing.
+function ProjectScreenshot({ project, imageUrls }: ProjectScreenshotProps) {
+  const image = resolveImage(project.screenshot, imageUrls);
+  if (image === null) {
+    return null;
+  }
+  return <Picture image={image} placeholder={image.alt} />;
+}
+
+function ProjectMeta({ project }: Pick<ProjectCardProps, 'project'>) {
   return (
-    <article className={`${styles.card ?? ''} ${mirrored ? (styles.mirrored ?? '') : ''}`}>
+    <p className={styles.meta}>
+      <Tag>{project.label}</Tag>
+      {project.status !== undefined ? (
+        <span className={styles.status}>{project.status}</span>
+      ) : null}
+    </p>
+  );
+}
+
+export function ProjectCard({ project, newTabLabel, imageUrls }: ProjectCardProps) {
+  return (
+    <article className={styles.card}>
       <div className={styles.text}>
-        <Tag>{project.label}</Tag>
+        <ProjectMeta project={project} />
         <Heading level={3}>{project.title}</Heading>
-        <p>{project.description}</p>
+        {project.description !== undefined ? <p>{project.description}</p> : null}
         <ul className={styles.list}>
           {project.tags.map((tag) => (
             <li key={tag}>
@@ -53,12 +71,7 @@ export function ProjectCard({
         </ul>
         <ProjectLinks project={project} newTabLabel={newTabLabel} />
       </div>
-      <div className={styles.media}>
-        <Picture
-          image={resolveImage(project.screenshot, imageUrls)}
-          placeholder={project.screenshotPlaceholder}
-        />
-      </div>
+      <ProjectScreenshot project={project} imageUrls={imageUrls} />
     </article>
   );
 }

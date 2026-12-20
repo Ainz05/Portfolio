@@ -1,4 +1,5 @@
-/* Mobile first: text, then screenshot. */
+/* Text first, then the whole screenshot at full width: interface captures are wide and
+   unreadable when squeezed into half a row. */
 .card {
   display: grid;
   gap: var(--space-5);
@@ -7,8 +8,25 @@
 .text {
   display: grid;
   gap: var(--space-3);
-  align-content: center;
   justify-items: start;
+  max-width: var(--reading-max-width);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+/* --ink on --accent is about 12:1. */
+.status {
+  padding-inline: var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: var(--ink);
+  font-size: var(--font-size-xsmall);
+  font-weight: var(--font-weight-bold);
 }
 
 .list {
@@ -18,16 +36,4 @@
   margin: 0;
   padding: 0;
   list-style: none;
-}
-
-@media (min-width: 48rem) {
-  .card {
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    gap: var(--section-padding-block);
-  }
-
-  .mirrored .media {
-    order: -1;
-  }
 }

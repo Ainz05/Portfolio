@@ -23,14 +23,9 @@ export function Projects({ content, newTabLabel, imageUrls }: ProjectsProps) {
         <p className={styles.subtitle}>{content.subtitle}</p>
       </div>
       <ul className={styles.list}>
-        {content.projects.map((project, index) => (
+        {content.projects.map((project) => (
           <li key={project.id}>
-            <ProjectCard
-              project={project}
-              newTabLabel={newTabLabel}
-              imageUrls={imageUrls}
-              mirrored={index % 2 === 1}
-            />
+            <ProjectCard project={project} newTabLabel={newTabLabel} imageUrls={imageUrls} />
           </li>
         ))}
       </ul>

@@ -1,9 +1,5 @@
 import type { ProjectsContent } from '@/types/project';
 
-const SCREENSHOT = '[En Développement]';
-const REPOSITORY = '[À COMPLÉTER : URL du dépôt]';
-const DEMO = '[À COMPLÉTER : URL de la démo]';
-
 export const projects: ProjectsContent = {
   id: 'projets',
   title: 'Mes projets',
@@ -20,7 +16,6 @@ export const projects: ProjectsContent = {
         { label: 'Voir le code', href: 'https://github.com/b-damien/DevOps1' },
         { label: 'Voir la démo', href: 'https://youtu.be/ZnhLWX6Cv0w' },
       ],
-      screenshotPlaceholder: SCREENSHOT,
       screenshot: {
         file: 'aws.webp',
         alt: 'Pipeline CI/CD du projet sur AWS',
@@ -32,11 +27,11 @@ export const projects: ProjectsContent = {
       id: 'generateur-de-sites',
       title: 'Un générateur de sites web',
       label: 'Projet perso · Hébergement',
+      status: 'En développement',
       description:
         "Saas-Orchestrator : plateforme d'orchestration cloud et de déploiement automatisé de boutiques e-commerce (en cours de développement pour un vrai client).",
       tags: ['Cloud', 'Hébergement', 'Docker', 'Terraform', 'CI/CD'],
-      links: [{ label: 'Voir le code', href: REPOSITORY }],
-      screenshotPlaceholder: SCREENSHOT,
+      links: [],
     },
     {
       id: 'exercices-maths',
@@ -58,7 +53,6 @@ export const projects: ProjectsContent = {
         { label: 'Voir le code', href: 'https://github.com/Ainz05/Portfolio' },
         { label: 'Voir la démo', href: 'https://youtu.be/HcGuGhhlAmI' },
       ],
-      screenshotPlaceholder: SCREENSHOT,
       screenshot: {
         file: 'portfolio.webp',
         alt: "Capture d'écran du portfolio",
@@ -70,13 +64,9 @@ export const projects: ProjectsContent = {
       id: 'eventhub',
       title: "Petit modèle d'IA",
       label: 'Projet perso · IA',
-      description: '[En cours]',
+      status: 'En cours',
       tags: ['Machine Learning', 'Python', 'IA'],
-      links: [
-        { label: 'Voir le code', href: REPOSITORY },
-        { label: 'Voir la démo', href: DEMO },
-      ],
-      screenshotPlaceholder: SCREENSHOT,
+      links: [],
     },
   ],
 };

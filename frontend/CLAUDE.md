@@ -72,7 +72,7 @@ components/ProjectCard/
 
 **HTML / CSS**
 - HTML5 valide et sémantique ; CSS en `rem`, mobile d'abord, pas de `!important`, pas de valeur de couleur ou d'espacement « en dur » hors `tokens.css`.
-- Les captures manquantes utilisent le composant `ImagePlaceholder`.
+- Un projet sans capture n'affiche que son texte (pas de bloc vide). `ImagePlaceholder` reste réservé à la photo du hero.
 
 **Accessibilité (WCAG 2.2 AA)**
 - Un seul `<h1>`, landmarks (`header`, `nav`, `main`, `section[aria-labelledby]`, `footer`), lien d'évitement « Aller au contenu ».

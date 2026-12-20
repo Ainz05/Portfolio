@@ -6,12 +6,13 @@ export interface Project {
   readonly title: string;
   /** Short context line, e.g. "Projet scolaire · DevOps". */
   readonly label: string;
-  readonly description: string;
+  /** Short state shown next to the label while the project is unfinished, e.g. "En cours". */
+  readonly status?: string;
+  readonly description?: string;
   readonly tags: readonly string[];
+  /** Only links that exist: a project without a public URL yet simply lists none. */
   readonly links: readonly LinkItem[];
-  /** Text shown in the dashed block until a real screenshot exists. */
-  readonly screenshotPlaceholder: string;
-  /** Real screenshot; the placeholder is shown while it is absent. */
+  /** Real screenshot; without it the card shows its text only. */
   readonly screenshot?: ImageRef;
 }
 

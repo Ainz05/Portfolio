@@ -20,7 +20,7 @@ import { imageUrls } from './images';
 
 const PLACEHOLDER = /^\[À COMPLÉTER : [^\]]+\]$/;
 // Placeholder forms imposed verbatim by SPEC.md.
-const SPEC_PLACEHOLDERS = ['[Ta photo ici]', "[Capture d'écran du projet]"];
+const SPEC_PLACEHOLDERS = ['[Ta photo ici]'];
 
 function isSafeLink(href: string): boolean {
   return sanitizeUrl(href) !== null || sanitizeInternalHref(href) !== null;
@@ -54,7 +54,7 @@ describe('site content', () => {
   });
 
   it('finds the links of every section', () => {
-    expect(allHrefs.length).toBeGreaterThanOrEqual(15);
+    expect(allHrefs.length).toBeGreaterThanOrEqual(12);
   });
 
   it.each(allHrefs)('has a valid link or a placeholder for %j', (href) => {
@@ -62,8 +62,11 @@ describe('site content', () => {
   });
 
   it('never lets a placeholder pass link validation', () => {
-    const placeholders = allStrings.filter((text) => PLACEHOLDER.test(text));
-    expect(placeholders.length).toBeGreaterThan(0);
+    // The sample keeps the guard alive once data/ has no placeholder left.
+    const placeholders = [
+      '[À COMPLÉTER : URL du dépôt]',
+      ...allStrings.filter((text) => PLACEHOLDER.test(text)),
+    ];
     for (const placeholder of placeholders) {
       expect(sanitizeUrl(placeholder)).toBeNull();
       expect(sanitizeInternalHref(placeholder)).toBeNull();

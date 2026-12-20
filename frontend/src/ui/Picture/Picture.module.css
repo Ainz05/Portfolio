@@ -1,6 +1,5 @@
 /*
- * Same radii and proportions as ImagePlaceholder, whatever the size of the file.
- * The width and height attributes of <img> become CSS sizes: `height: auto` lets aspect-ratio
+ * The width and height attributes of <img> become CSS sizes: `height: auto` lets the ratio
  * decide the height instead, while the attributes still reserve the space before loading.
  */
 .picture {
@@ -10,8 +9,10 @@
   object-fit: cover;
 }
 
+/* Screenshots keep their own proportions (never cropped); the thin border frames the ones
+   whose background is as light as the page. */
 .neutral {
-  aspect-ratio: var(--screenshot-aspect-ratio);
+  border: var(--border-width-thin) solid var(--placeholder-border);
   border-radius: var(--radius-md);
 }
 

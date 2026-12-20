@@ -15,7 +15,6 @@ const PROJECT: Project = {
     { label: 'Voir le code', href: 'https://example.com/code' },
     { label: 'Voir la démo', href: '[À COMPLÉTER : URL de la démo]' },
   ],
-  screenshotPlaceholder: "[Capture d'écran du projet]",
 };
 
 describe('ProjectCard', () => {
@@ -48,18 +47,31 @@ describe('ProjectCard', () => {
     expect(screen.queryByRole('link', { name: /Voir la démo/ })).toBeNull();
   });
 
-  it('shows the screenshot placeholder with an accessible name', () => {
+  it('shows no picture block without a screenshot', () => {
     render(<ProjectCard project={PROJECT} newTabLabel={NEW_TAB} imageUrls={{}} />);
-    expect(screen.getByRole('img', { name: "[Capture d'écran du projet]" })).toBeInTheDocument();
+    expect(screen.queryByRole('img')).toBeNull();
   });
 
-  it('applies the mirrored layout class only when requested', () => {
+  it('shows the status next to the label only when there is one', () => {
     const { rerender } = render(
       <ProjectCard project={PROJECT} newTabLabel={NEW_TAB} imageUrls={{}} />,
     );
-    expect(screen.getByRole('article').className).not.toContain('mirrored');
-    rerender(<ProjectCard project={PROJECT} newTabLabel={NEW_TAB} imageUrls={{}} mirrored />);
-    expect(screen.getByRole('article').className).toContain('mirrored');
+    expect(screen.queryByText('En cours')).toBeNull();
+    rerender(
+      <ProjectCard
+        project={{ ...PROJECT, status: 'En cours' }}
+        newTabLabel={NEW_TAB}
+        imageUrls={{}}
+      />,
+    );
+    expect(screen.getByText('En cours')).toBeVisible();
+  });
+
+  it('renders neither an empty paragraph nor an empty link list', () => {
+    const bare: Project = { id: 'bare', title: 'Nu', label: 'Test', tags: ['React'], links: [] };
+    render(<ProjectCard project={bare} newTabLabel={NEW_TAB} imageUrls={{}} />);
+    expect(screen.getAllByRole('list')).toHaveLength(1);
+    expect(screen.getByRole('article').querySelectorAll('p')).toHaveLength(1);
   });
 
   it('renders text only for a hostile link', () => {
@@ -102,7 +114,7 @@ describe('ProjectCard', () => {
   it('has no accessibility violations', async () => {
     const { container } = render(
       <main>
-        <ProjectCard project={PROJECT} newTabLabel={NEW_TAB} imageUrls={{}} mirrored />
+        <ProjectCard project={PROJECT} newTabLabel={NEW_TAB} imageUrls={{}} />
       </main>,
     );
     const { violations } = await axe(container);

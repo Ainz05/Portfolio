@@ -31,7 +31,7 @@ Logo texte `Florian [À COMPLÉTER : nom de famille]` à gauche. Navigation à d
 - À droite : grand carré arrondi jaune avec la photo. Placeholder : `[Ta photo ici]`.
 
 ### 2. Mes projets
-Titre « Mes projets », sous-titre « Quelques projets de l'école et d'à côté, avec ce que j'y ai appris. » Quatre projets en lignes alternées (texte/image, puis image/texte…). Chaque image est un bloc `[Capture d'écran du projet]` en pointillés tant que les vraies captures manquent.
+Titre « Mes projets », sous-titre « Quelques projets de l'école et d'à côté, avec ce que j'y ai appris. » Projets empilés : le texte, puis la capture entière en pleine largeur (proportions d'origine, fin contour, jamais rognée). Un projet sans capture n'affiche que son texte, un lien sans URL n'est pas affiché, et un projet inachevé porte une étiquette d'état (« En cours »). Ces points s'écartent volontairement de la maquette (décision de Florian, décembre 2026).
 
 1. **Déployer une application React** — étiquette « Projet scolaire · DevOps ». Description : « Je mets une application React en ligne de bout en bout : je la mets dans un conteneur avec Docker, je décris l'infrastructure avec Terraform sur AWS, et j'automatise les mises en ligne avec un pipeline CI/CD. » Tags : Docker, AWS, Terraform, CI/CD. Liens : Voir le code, Voir la démo.
 2. **Un générateur de sites web** — « Projet perso · Hébergement ». « Une plateforme pour créer des sites web hébergés sur des machines virtuelles. Je la pense pour la production : je compare les hébergeurs sur le coût et la praticité avant de choisir. » Tags : Machines virtuelles, hébergement. Lien : Voir le code.
@@ -76,4 +76,4 @@ Remarque : l'adresse email est publique dans le site (inévitable avec un `mailt
 - Lien `mailto:` fonctionnel (objet pré-rempli, bien encodé), sans faille (voir `security-reviewer`).
 - Architecture respectant les couches et règles de découplage de `frontend/CLAUDE.md` (`npm run arch` vert).
 - Tout le contenu textuel est dans `frontend/src/data/`, aucun texte en dur dans les composants.
-- Aucun placeholder oublié silencieusement : chaque `[À COMPLÉTER]` restant est visible et listé dans le compte rendu final.
+- Aucun placeholder oublié silencieusement : chaque `[À COMPLÉTER]` restant est visible et listé dans le compte rendu final. Exception : les captures et liens manquants des projets ne sont pas affichés (voir « Mes projets »).
