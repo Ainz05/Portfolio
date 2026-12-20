@@ -6,6 +6,9 @@
   --muted: #4a5470;
   --accent: #ffd84d;
   --primary: #2b5be8;
+  /* Hover states: --surface on --primary-hover is about 7:1, --ink on --accent-hover about 10:1. */
+  --primary-hover: #1f47c4;
+  --accent-hover: #f2c832;
   --placeholder: #e8ebf4;
 
   --font-sans: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -46,6 +49,7 @@
   --tap-target-min: 2.75rem;
   --border-width: 0.125rem;
   --border-width-thin: 0.0625rem;
+  --transition-fast: 150ms;
 
   /* Dark contexts (e.g. the --ink contact block) redefine it: --primary on --ink is below 3:1,
      --accent on --ink is about 12:1. */

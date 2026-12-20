@@ -50,14 +50,41 @@
   color: var(--surface);
 }
 
+.primary:hover {
+  background: var(--primary-hover);
+}
+
 .secondary {
   border-color: var(--ink);
   color: var(--ink);
 }
 
+.secondary:hover {
+  background: var(--ink);
+  color: var(--surface);
+}
+
 .accent {
   background: var(--accent);
   color: var(--ink);
+}
+
+.accent:hover {
+  background: var(--accent-hover);
+}
+
+.text:hover {
+  text-decoration-thickness: var(--border-width);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .primary,
+  .secondary,
+  .accent {
+    transition:
+      background-color var(--transition-fast),
+      color var(--transition-fast);
+  }
 }
 
 .visuallyHidden {
