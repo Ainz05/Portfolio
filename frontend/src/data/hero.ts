@@ -2,7 +2,7 @@ import type { HeroContent } from '@/types/sections';
 
 export const hero: HeroContent = {
   id: 'accueil',
-  eyebrow: 'Bienvenue sur mon portfolio.',
+  eyebrow: 'Stage de 15 semaines · à partir de février 2027',
   titleBefore: 'Salut, moi c’est ',
   titleHighlight: 'Florian',
   titleAfter: '.',

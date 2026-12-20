@@ -24,7 +24,7 @@ Référence visuelle : `docs/reference.png`. Le rendu final doit lui ressembler 
 Logo texte `Florian [À COMPLÉTER : nom de famille]` à gauche. Navigation à droite : Projets, Outils, À propos, Contact (ancres vers les sections, défilement doux).
 
 ### 1. Hero
-- Petite ligne : « Bienvenue sur mon portfolio. »
+- Petite ligne : « Stage de 15 semaines · à partir de février 2027 » (durée et date du CV).
 - Titre : « Salut, moi c'est **Florian**. » (prénom surligné en jaune).
 - Paragraphe : « Je suis étudiant en bac 3 en informatique, en Belgique. J'aime comprendre comment une application passe de mon ordinateur à un vrai serveur, et automatiser tout ce chemin. Je cherche un stage de 15 semaines en DevOps, IA ou MLOps, du côté de Charleroi, Mons ou Tournai. »
 - Boutons : « Me contacter » (primaire, ancre `#contact`) et « Télécharger mon CV » (secondaire, lien vers le PDF statique dans `frontend/public/cv/`).
