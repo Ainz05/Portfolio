@@ -24,5 +24,5 @@ export const skills: SkillsContent = {
     },
   ],
   closing:
-    "L'IA et le MLOps m'attirent aussi : cours de Machine Learning et de Deep Learning en deuxième année. Actuellement en cours d'apprentissage du MLOps en autodidacte. Je peux également apprendre toute nouvelle technologie nécessaire.",
+    'L’IA et le MLOps m’attirent aussi : cours de Machine Learning et de Deep Learning en deuxième année. Actuellement en cours d’apprentissage du MLOps en autodidacte. Je peux également apprendre toute nouvelle technologie nécessaire.',
 };
